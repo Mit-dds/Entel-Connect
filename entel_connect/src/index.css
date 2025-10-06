@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+@import "tailwindcss";
+
+
+.font-inter{
+  font-family: "Inter", sans-serif;
+  font-style: normal;
+}
+
+.font-barlow {
+    font-family: "Barlow", sans-serif;
+    font-style: normal;
+}
+
+.barlow-medium {
+  font-family: "Barlow", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.barlow-regular {
+  font-family: "Barlow", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.services-swiper {
+  --swiper-navigation-color: #002EFF; /* Arrow color */
+  --swiper-pagination-color: #002EFF;  /* Active pagination dot color */
+}
+
+.services-swiper .swiper-button-prev,
+.services-swiper .swiper-button-next {
+  @apply bg-white rounded-full w-12 h-12 shadow-lg;
+  /* Add these lines */
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 40%; /* Adjust size of icon inside the button */
+}
+
+/* Position arrows outside of the slides on larger screens */
+@media (min-width: 1280px) {
+  .services-swiper .swiper-button-prev {
+      @apply -left-6 ;
+  }
+  .services-swiper .swiper-button-next {
+      @apply -right-6 ;
+  }
+}
+
+/* --- HIDE THE DEFAULT ICON --- */
+.services-swiper .swiper-button-prev::after,
+.services-swiper .swiper-button-next::after {
+  content: ''; /* This removes the default '›' arrow */
+}
+/* --- SET YOUR NEW ICONS --- */
+.services-swiper .swiper-button-prev {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'%23002EFF'%3E%3Cpath%20d%3D'M15.41%207.41L14%206l-6%206%206%206%201.41-1.41L10.83%2012z'%2F%3E%3C%2Fsvg%3E");
+  padding-left: 20px;
+}
+
+.services-swiper .swiper-button-next {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'%23002EFF'%3E%3Cpath%20d%3D'M10%206L8.59%207.41%2013.17%2012l-4.58%204.59L10%2018l6-6z'%2F%3E%3C%2Fsvg%3E");
+}
+
+.services-swiper .swiper-pagination-bullet {
+  @apply w-2 h-2 bg-gray-300 opacity-100;
+}
+
+.services-swiper .swiper-pagination-bullet-active {
+  @apply bg-[#002EFF];
+}
+
+.custom-next-button{
+  right: 70px;
+  top: 260px;
+}
+
+.custom-prev-button{
+  left: 70px;
+  top: 260px;
+}
+
+/* ✅ ADD THIS MEDIA QUERY FOR TABLETS ✅ */
+/* This rule applies only to screen widths between 768px and 1023px */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .custom-next-button {
+    right: 30px; /* Moves button further out to the right */
+  }
+
+  .custom-prev-button {
+    left: 30px;  /* Moves button further out to the left */
+  }
+}
+
+
+
+/* Custom styles to ensure all Swiper slides have equal height */
+.services-swiper .swiper-wrapper {
+  /* This is the key to matching heights for variable content */
+  align-items: stretch !important; 
+  /* Also ensure vertical content is aligned at the top */
+  display: flex; 
+}
+
+/* Ensure the individual slide takes up the full height of the stretched wrapper */
+.services-swiper .swiper-slide {
+  height: auto; /* Allow height to be determined by content within the flex wrapper */
+}
+
+/* Optional: Ensure the card inside the slide fills the space */
+.services-swiper .swiper-slide > div {
+  height: 100%;
+}
