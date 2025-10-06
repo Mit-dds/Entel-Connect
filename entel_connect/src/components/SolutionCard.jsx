@@ -2,7 +2,7 @@ import React from "react";
 
 const SolutionCard = ({ imageUrl, title, description, linkUrl }) => {
   return (
-    <div className="bg-white hover:border-[1px] hover:border-[#002EFF] transition-all ease-in-out duration-500 flex flex-col justify-between rounded-2xl gap-0 border-[1px] border-[#D7D7D7] ">
+    <div className="bg-white cursor-pointer hover:border-[1px] hover:border-[#002EFF] transition-all ease-in-out duration-500 flex flex-col justify-between rounded-2xl gap-0 border-[1px] border-[#D7D7D7] ">
       <div className="overflow-hidden h-[200px]">
         <img
           src={imageUrl}

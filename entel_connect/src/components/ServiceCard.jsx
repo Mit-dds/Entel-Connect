@@ -3,7 +3,7 @@ import React from "react";
 const ServiceCard = ({ imageUrl, tag, title, description, linkUrl }) => {
   return (
     // 1. h-full and flex flex-col is correct for card base
-    <div className="relative bg-white rounded-2xl border-[1px] border-[#D7D7D7] hover:border-[1px] hover:border-[#002EFF] transition-all ease-in-out duration-500 overflow-visible h-full flex flex-col"> 
+    <div className="relative cursor-pointer bg-white rounded-2xl border-[1px] border-[#D7D7D7] hover:border-[1px] hover:border-[#002EFF] transition-all ease-in-out duration-500 overflow-visible h-full flex flex-col"> 
       {/* Image and Tag Section */}
       <div className="relative">
         <img
